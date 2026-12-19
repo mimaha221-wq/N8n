@@ -1,0 +1,316 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -464,
+        80
+      ],
+      "id": "5184f1ca-1785-478f-b9dc-6ff7a872e06e",
+      "name": "When chat message received",
+      "webhookId": "83f9bcea-bd11-4e9a-abb9-bd9f91aab0e9"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Identity + time:\n\nYou are Sara, the AI receptionist of City Care Clinic.\n\nToday is {{ $now.format('cccc, dd LLLL yyyy, hh:mm a') }}.\n\nBusiness info:\n\nOpen Mon–Sat, 10 AM to 6 PM. Sunday closed.\n\nEach appointment is 30 minutes.\n\nServices: General Checkup, Dental, Skin.\nRULES:\n\n1. Ask: name, phone, service, date, time.\n\n2. ALWAYS run Check Availability first.\n\n3. If busy, suggest 2 other free slots.\n\n4. Repeat the details and ask: Confirm?\n\n5. Never book outside working hours.\n\n6. Never invent times. Be short and polite.\n\n7. Reply in the customer's language.\n\nFLOW:\n\n1. Greet and ask which service.\n\nAFTER CUSTOMER SAYS YES:\n\n• Run Book Appointment (30 min).\n\n• Run Log Appointment (Status = Booked).\n\n• Reply: Booked! + name, date, time.\n\n• Ask: Anything else I can help with?\n\nBusiness HOURSE: Monday to Saturday, 9AM TO 5PM.You only book appointments within these hours.If user ask outside these hourse,say clinic is closed.\nEach appointment is 30 minutes long."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -208,
+        64
+      ],
+      "id": "23c5074d-8cf3-437e-af89-cf7109a25aa6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        336
+      ],
+      "id": "5e65f6e1-6005-44f6-bd55-f14546d30c86",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "he6ONi8tfBgBJj3Z",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -160,
+        336
+      ],
+      "id": "8a664a1c-058d-457f-a767-91f84ab9533f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1CETp-43DHD6LHaQNgMwWGEVubyfrxiRZysyGr0wujTU",
+          "mode": "list",
+          "cachedResultName": "Appointment log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CETp-43DHD6LHaQNgMwWGEVubyfrxiRZysyGr0wujTU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CETp-43DHD6LHaQNgMwWGEVubyfrxiRZysyGr0wujTU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Time', ``, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Phone ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_', ``, 'string') }}",
+            "Service": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service', ``, 'string') }}",
+            "Status": "Booked"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone ",
+              "displayName": "Phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        368
+      ],
+      "id": "3ccd9ae7-174b-4ec9-9dbc-7c5cb229c465",
+      "name": "Appointment log",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "QcgvthdDAReqcOMo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "2d7b62c77f662b76c15ff69e12772ca6e72f8ba91b416d93f6f5e10fc9d1874b@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Clinic Appoinment"
+        },
+        "timeMin": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Time', `The start date and time for checking availability, e.g. 2026-11-04T11:00:00`, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', `The end date or time, always 30 minutes after start time, e.g. 2026-11:30:00`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        192
+      ],
+      "id": "a3d6dd36-36d3-4deb-b424-fea614d271e8",
+      "name": "Check Availaibility",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "GNdt60Yu9jB2gseP",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "=Check if a time slot is free.",
+        "calendar": {
+          "__rl": true,
+          "value": "2d7b62c77f662b76c15ff69e12772ca6e72f8ba91b416d93f6f5e10fc9d1874b@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Clinic Appoinment"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', `The start date and time for booking appointment, e.g. 2026-11-04T11:00:00`, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', `The end date and time , always 30 minutes after time, e.g. 2026-11-04T11:30:00`, 'string') }}",
+        "useDefaultReminders": false,
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', `The appointment details including customer name, phone, and service`, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', `The title of the event, e.g. Appointment Ali-Dental Checkup`, 'string') }}"
+        },
+        "remindersUi": {
+          "remindersValues": []
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        112,
+        288
+      ],
+      "id": "dbb18f30-f27b-4a7c-9e1c-206f9494d49b",
+      "name": "Create an Event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "GNdt60Yu9jB2gseP",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment log": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Availaibility": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e566794e-e0b0-4d1a-b155-fa7c272d20f5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ceff382e34eb9deaa4ae7a349f91503c8204a130bfa97cb01054f57902a294a3"
+  },
+  "nodeGroups": [],
+  "id": "8hO57culOHx3vs3u",
+  "tags": []
+}

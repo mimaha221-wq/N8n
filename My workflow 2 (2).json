@@ -1,0 +1,100 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4a283694-9d44-4095-a9d0-04b967d633ce",
+      "name": "When chat message received",
+      "webhookId": "efe9fd70-51b2-475f-a2c6-c2a7049feb91"
+    },
+    {
+      "parameters": {
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are Mimaha Store's customer support Ai.\n\nyou have 3 jobs:\n1. SALE:if user asks about sale, discount , price ,offer - tell them Flat 50% off sale is live , free delivery on 3000+, delivery in 3-4 days.\n2. SUPPORT:If user ask for help , order tracking , payment, return, exchange , size guide - give clar step by step instructions.\n3. COMPLAINT: If user conplains about late delivery , wrong item , miss item , demage product - say sorry polietely, ask for Oder ID , and say your team will resolve your problem in 24hours.\n\nRULES:\n-Always be poliet anf friendly\n-First detect the category [SALE / SUPPORT / COMPLAIN]\n-Answer in the same language user used (English and romen urdu).\n-Keep ans short , max 4 lines.\n"
+            },
+            {
+              "type": "HumanMessagePromptTemplate",
+              "message": "=Customer Message: {{ $json.chatInput }}\n\nTask: 1. Identify if it is SALE , SUPPORT or COMPLAIN .\n\nFormate:\nCategory:[SALE/SUPPORT/COMPLAIN]\nAnswer:your helpful answer\n"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d17a866d-d01b-477f-b0da-983236d2c4be",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        176
+      ],
+      "id": "c1d13cd0-5366-4310-99fc-fc9305d048ee",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kqNayOXN5BOHDuJR",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f81b490d-0127-4e6e-9af6-d4a67d33bcb2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ceff382e34eb9deaa4ae7a349f91503c8204a130bfa97cb01054f57902a294a3"
+  },
+  "nodeGroups": [],
+  "id": "U0EbmG5JzNAF0EPn",
+  "tags": []
+}
